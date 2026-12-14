@@ -3,7 +3,12 @@ import fastifyView from "@fastify/view";
 import { Liquid } from "liquidjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { getProducts } from "./models/products.js";
+import {
+  addProduct,
+  deleteProduct,
+  getProducts,
+  updateProduct,
+} from "./models/products.js";
 import { cpSync, existsSync, mkdirSync } from "node:fs";
 import fastifyStatic from "@fastify/static";
 import webpack from "webpack";
@@ -72,6 +77,8 @@ app.register(fastifyView, {
     liquid: new Liquid({
       root: viewsPath,
       extname: ".liquid",
+      // product data comes from user input, so escape all output
+      outputEscape: "escape",
     }),
   },
 });
@@ -100,6 +107,22 @@ app.get(getRoutePath("products"), async (req, res) => {
   const products = await getProducts();
 
   res.send(products);
+});
+
+app.post(getRoutePath("products"), async (req, res) => {
+  const product = await addProduct(req.body);
+
+  res.status(201).send(product);
+});
+
+app.put(getRoutePath("products/:id"), async (req) => {
+  return updateProduct(req.params.id, req.body);
+});
+
+app.delete(getRoutePath("products/:id"), async (req, res) => {
+  await deleteProduct(req.params.id);
+
+  res.status(204).send();
 });
 
 app.listen({ port: 3006, host: "0.0.0.0" }, (err, address) => {

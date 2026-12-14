@@ -3,44 +3,286 @@
 
   --page-background: #fff;
   --text-color: #18181b;
-  --border-color: #18181b;
-  --table-header-background: #fff;
+  --border-color: #e0e4eb;
+  --table-header-background: #f6f8fb;
+  --surface: #fff;
+  --muted: #526175;
+  --field-border: #b6bfcc;
+  --accent: #245bc2;
   --anniversary-background: #4ade80;
   --close-anniversary-background: #fff085;
   --chart-grid-color: #d4d4d8;
+  --error-color: #b91c1c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --page-background: #18181b;
     --text-color: #f4f4f5;
-    --border-color: #a1a1aa;
-    --table-header-background: #18181b;
+    --border-color: #393d46;
+    --table-header-background: #23262d;
+    --surface: #202126;
+    --muted: #bdc6d5;
+    --field-border: #606775;
+    --accent: #92baff;
     --anniversary-background: #166534;
     --close-anniversary-background: #854d0e;
     --chart-grid-color: #52525b;
+    --error-color: #f87171;
   }
 }
 
 body {
-  font-family: sans-serif;
+  font-family: system-ui, sans-serif;
   background-color: var(--page-background);
   color: var(--text-color);
 }
 
 table {
   border: 1px solid var(--border-color);
-  border-collapse: collapse;
+  border-radius: 12px;
+  border-spacing: 0;
+  overflow: clip;
 }
 
 table th {
+  background: var(--table-header-background);
+  font-size: 0.875rem;
+  color: var(--muted);
   text-align: left;
-  padding: 8px 32px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 12px 18px;
 }
 
 table td {
-  padding: 8px 32px;
+  padding: 9px 18px;
+  border-top: 1px solid var(--border-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.no-js .js-only {
+  display: none;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+
+button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:hover {
+  background: var(--table-header-background);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.primary {
+  background: #245bc2;
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 2px 4px rgb(15 23 42 / 12%);
+}
+
+.primary:hover {
+  background: #194ba6;
+}
+
+.primary.danger {
+  background: #be2936;
+}
+
+.primary.danger:hover {
+  background: #a21d29;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1em;
+}
+
+.table-toolbar h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.table-toolbar span {
+  padding: 0.15rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--table-header-background);
+}
+
+.row-actions {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.row-actions button {
+  min-height: 2rem;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  color: inherit;
+  background: transparent;
+  font-weight: 500;
+}
+
+.row-actions button:hover,
+.row-actions button:focus-visible {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.row-actions [data-action="delete"]:is(:hover, :focus-visible) {
+  color: var(--error-color);
+}
+
+dialog {
+  background: var(--surface);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 20px 64px rgb(0 0 0 / 24%);
+  width: min(29rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  padding: 0;
+}
+
+dialog::backdrop {
+  background: rgb(10 17 32 / 52%);
+  backdrop-filter: blur(3px);
+}
+
+dialog form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+dialog h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+dialog fieldset:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+dialog label:first-child {
+  grid-column: 1 / -1;
+}
+
+dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  color: var(--text-color);
+  background: var(--page-background);
+  font:
+    400 1rem system-ui,
+    sans-serif;
+}
+
+dialog input:focus {
+  border-color: var(--accent);
+  outline: 3px solid color-mix(in sRGB, var(--accent) 20%, transparent);
+}
+
+dialog input:user-invalid {
+  border-color: var(--error-color);
+}
+
+.price-field {
+  position: relative;
+}
+
+.price-field span {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.price-field input {
+  padding-left: 1.85rem;
+}
+
+dialog p {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.form-error {
+  color: var(--error-color);
+  font-size: 0.875rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
 }
 
 tr.anniv {
@@ -82,17 +324,20 @@ header,
   }
 }
 
-#tableContainer {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
 #tableContainer table {
   width: 100%;
 }
 
 @media (width <= 1200px) {
+  .row-actions button {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  .row-actions button span {
+    display: none;
+  }
+
   #mainContent {
     display: block;
   }
@@ -107,12 +352,7 @@ header,
     margin-bottom: 2em;
   }
 
-  #tableContainer {
-    display: block;
-  }
-
   #tableContainer table {
-    width: 100%;
     border: 0;
     position: relative;
     max-width: 100%;
@@ -124,6 +364,7 @@ header,
     background-color: var(--table-header-background);
   }
 
+  #tableContainer th,
   #tableContainer td {
     padding: 8px;
   }
@@ -135,5 +376,20 @@ header,
   #tableContainer tr th:nth-child(5),
   #tableContainer tr td:nth-child(5) {
     display: none;
+  }
+}
+
+@media (width <= 480px) {
+  dialog form {
+    padding: 1.125rem;
+  }
+
+  dialog fieldset:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+
+  #tableContainer table {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
   }
 }

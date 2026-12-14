@@ -23,6 +23,7 @@
     "dayjs": "^1.11.23",
     "fastify": "^5.12.4",
     "liquidjs": "^10.29.0",
+    "lowdb": "^7.0.1",
     "webpack": "^5.110.3"
   },
   "devDependencies": {
@@ -38,7 +39,8 @@
   },
   "nodemonConfig": {
     "ignore": [
-      "public/"
+      "public/",
+      "data/"
     ],
     "ext": "liquid html js json"
   },
