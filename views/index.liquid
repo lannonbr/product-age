@@ -34,6 +34,15 @@
               </section>
             </div>
             <div id="tableContainer">
+              <div class="table-toolbar">
+                <h2>Products <span>{{products.size}}</span></h2>
+                <button type="button" class="primary js-only" id="addProductButton">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  Add product
+                </button>
+              </div>
               <table>
                 <thead>
                   <tr>
@@ -43,6 +52,7 @@
                     <th>Original Price</th>
                     <th>Monthly Cost</th>
                     <th>Weekly Cost</th>
+                    <th class="js-only row-actions">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -58,6 +68,36 @@
                       <td>${{product.purchasePrice}}</td>
                       <td>{{product.monthlyCost}}</td>
                       <td>{{product.weeklyCost}}</td>
+                      <td class="js-only row-actions">
+                        <button
+                          type="button"
+                          data-action="edit"
+                          aria-label="Edit {{product.name}}"
+                          title="Edit product"
+                          data-id="{{product.id}}"
+                          data-name="{{product.name}}"
+                          data-purchase-date="{{product.purchaseDateValue}}"
+                          data-purchase-price="{{product.purchasePrice}}"
+                        >
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1Z" />
+                          </svg>
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-action="delete"
+                          aria-label="Delete {{product.name}}"
+                          title="Delete product"
+                          data-id="{{product.id}}"
+                          data-name="{{product.name}}"
+                        >
+                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+                          </svg>
+                          <span>Delete</span>
+                        </button>
+                      </td>
                     </tr>
                   {% endfor %}
                 </tbody>
@@ -67,5 +107,52 @@
         </div>
       </article>
     </main>
+    <dialog id="productDialog" aria-labelledby="productDialogTitle">
+      <form id="productForm" method="dialog">
+        <h2 id="productDialogTitle">Add product</h2>
+        <input type="hidden" name="id" />
+        <fieldset>
+          <label>
+            Product name
+            <input
+              type="text"
+              name="name"
+              required
+              autocomplete="off"
+              placeholder="e.g. iPhone 15"
+            />
+          </label>
+          <label>
+            Purchase date
+            <input type="date" name="purchaseDate" required />
+          </label>
+          <label>
+            Purchase price
+            <span class="price-field">
+              <span>$</span>
+              <input
+                type="number"
+                name="purchasePrice"
+                required
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                placeholder="0.00"
+              />
+            </span>
+          </label>
+        </fieldset>
+        <p id="deleteMessage" hidden>
+          <strong></strong> will be permanently removed from your list.
+        </p>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" value="cancel" id="productDialogCancel">
+            Cancel
+          </button>
+          <button type="submit" class="primary">Add product</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>
